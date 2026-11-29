@@ -9,7 +9,7 @@ The same project is updated with the new topics covered in each MVC session.
 ```text
 Presentation Layer (Library.PL)    ASP.NET Core MVC - Controllers and Views
         │
-Business Logic Layer (Library.BLL) Repositories and Unit of Work
+Business Logic Layer (Library.BLL) Repositories, Unit of Work, and Services
         │
 Data Access Layer (Library.DAL)    Models, DbContext, Configurations, Migrations
         │  DbContext
@@ -47,6 +47,18 @@ Loan uses `BookId` and `BorrowerId` as a composite key.
 - Services registered through the `AddServices` extension method.
 - Initial Code First migration stored in `Library.DAL/Data/Migrations`.
 
+## Session Two Features
+
+- Service layer in `Library.BLL/Services` that depends only on `IUnitOfWork`.
+- The Unit of Work keeps `SaveChangesAsync` in one place and stops repositories
+  from depending on each other.
+- `AuthorService` with get all, get by id, create, update, and delete.
+- `Result<T>` returns either the data or an error message, such as
+  `Author is not found.`
+- `PaginatedList<T>` with `PageIndex`, `TotalPages`, `TotalCount`,
+  `HasPreviousPage`, and `HasNextPage`. Invalid page values are changed to `1`.
+- `IAuthorService` registered as a scoped service in `AddServices`.
+
 ## Technologies
 
 - ASP.NET Core MVC
@@ -66,7 +78,9 @@ MVC_Assignments/
 │   └── Models/
 ├── Library.BLL/
 │   ├── Implementations/
-│   └── Interfaces/
+│   ├── Interfaces/
+│   ├── Models/
+│   └── Services/
 └── Library.PL/
     ├── Controllers/
     ├── Extensions/

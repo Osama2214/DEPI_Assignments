@@ -1,5 +1,6 @@
 using Library.BLL.Implementations;
 using Library.BLL.Interfaces;
+using Library.BLL.Services;
 using Library.DAL.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,7 @@ public static class ApplicationServiceExtension
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IAuthorService, AuthorService>();
 
         return services;
     }
