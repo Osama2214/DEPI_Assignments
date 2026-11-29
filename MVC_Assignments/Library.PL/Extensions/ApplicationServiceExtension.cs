@@ -11,7 +11,9 @@ public static class ApplicationServiceExtension
     public static IServiceCollection AddServices(
         this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddControllersWithViews();
+        services.AddControllersWithViews(options =>
+            options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(
+                _ => "This field is required."));
 
         services.AddDbContext<LibraryDbContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));

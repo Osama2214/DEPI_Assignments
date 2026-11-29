@@ -77,7 +77,7 @@ following C# and .NET topics, depending on the assignment:
 -   Custom middleware, request tracing, rate limiting, and EF Core interceptors
 -   MVC action logging, action timing, and exception filters
 -   ASP.NET Core Identity, JWT authentication and authorization, and CORS
--   ASP.NET Core MVC with 3-tier architecture, Generic Repository, Unit of Work, and Service layer
+-   ASP.NET Core MVC with 3-tier architecture, Generic Repository, Unit of Work, Service layer, controllers, views, and error pages
 -   Additional C# language features and practice exercises
 
 ## Technologies

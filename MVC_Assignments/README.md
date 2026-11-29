@@ -59,6 +59,27 @@ Loan uses `BookId` and `BorrowerId` as a composite key.
   `HasPreviousPage`, and `HasNextPage`. Invalid page values are changed to `1`.
 - `IAuthorService` registered as a scoped service in `AddServices`.
 
+## Session Three Features
+
+- `AuthorsController` that uses `IAuthorService` through dependency injection.
+- Authors pages:
+  - `Index` lists authors, 10 per page, with Previous and Next buttons.
+  - `Create` adds an author. It uses validation attributes and an anti-forgery token.
+  - `Details` shows one author. A missing id returns `400`, and an unknown id returns `404`.
+- Strongly typed views using `PaginatedList<Author>` and `Author`.
+- `_ButtonsPartial` partial view for the Details, Edit, and Delete buttons.
+- Validation messages next to each field, with client-side validation scripts.
+- Custom error pages:
+  - `UseStatusCodePagesWithReExecute` shows the `NotFound` page for 404 errors.
+  - `UseExceptionHandler` shows the `InternalServerError` page for unhandled errors
+    outside Development.
+- Global usings for `Library.BLL.Models` and `Library.DAL.Models`.
+- Font Awesome icons and an Authors link in the navigation bar.
+- `UseStaticWebAssets` keeps CSS and scripts working when the project runs
+  with `dotnet run` outside the Development environment.
+
+Edit and Delete pages will be added in the next session.
+
 ## Technologies
 
 - ASP.NET Core MVC

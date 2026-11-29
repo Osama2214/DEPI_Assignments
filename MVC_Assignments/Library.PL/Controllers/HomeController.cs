@@ -21,4 +21,24 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult ServerError()
+    {
+        Response.StatusCode = StatusCodes.Status500InternalServerError;
+        return View("InternalServerError");
+    }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public new IActionResult StatusCode(int code)
+    {
+        if (code >= StatusCodes.Status500InternalServerError)
+        {
+            Response.StatusCode = StatusCodes.Status500InternalServerError;
+            return View("InternalServerError");
+        }
+
+        Response.StatusCode = code;
+        return View("NotFound");
+    }
 }
