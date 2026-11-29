@@ -82,3 +82,6 @@ dotnet tool restore
 dotnet ef database update --project Library.DAL --startup-project Library.PL
 dotnet run --project Library.PL
 ```
+
+The application uses the `LibraryMvcDb` database on SQL Server LocalDB.
+Change `DefaultConnection` in `Library.PL/appsettings.json` to use another server.
