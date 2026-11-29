@@ -78,7 +78,23 @@ Loan uses `BookId` and `BorrowerId` as a composite key.
 - `UseStaticWebAssets` keeps CSS and scripts working when the project runs
   with `dotnet run` outside the Development environment.
 
-Edit and Delete pages will be added in the next session.
+## Session Four Features
+
+- `Edit` page for authors:
+  - `GET` loads the author into the form.
+  - `POST` checks that the route id matches the form id, validates the data,
+    and saves only the author's name and birth date.
+  - An unknown id returns `404`.
+- `Delete` confirmation page for authors:
+  - `GET` shows the author's data.
+  - `POST` uses `ActionName("Delete")` and deletes the author.
+  - An author who still has books is not deleted, and the page shows
+    `This author cannot be deleted because they have books.`
+- `BookRepository.AnyByAuthorIdAsync` checks whether an author has books.
+- Every POST action uses an anti-forgery token.
+- Validation messages appear next to each field on the Create and Edit pages.
+
+The Authors pages now cover the full CRUD flow: Index, Create, Details, Edit, and Delete.
 
 ## Technologies
 

@@ -50,6 +50,53 @@ public class AuthorsController : Controller
     public async Task<IActionResult> Details(int? id)
         => await AuthorControllerHandlerAsync(id, nameof(Details));
 
+    [HttpGet]
+    public async Task<IActionResult> Edit(int? id)
+        => await AuthorControllerHandlerAsync(id, nameof(Edit));
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit([FromRoute] int id, Author author)
+    {
+        if (id != author.Id)
+            return BadRequest();
+
+        if (!ModelState.IsValid)
+            return View(author);
+
+        var result = await _authorService.UpdateAsync(author);
+
+        if (!result.Succeeded)
+            return NotFound();
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Delete(int? id)
+        => await AuthorControllerHandlerAsync(id, nameof(Delete));
+
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ConfirmDelete(int? id)
+    {
+        if (!id.HasValue)
+            return BadRequest();
+
+        var result = await _authorService.DeleteAsync(id.Value);
+
+        if (result.Succeeded)
+            return RedirectToAction(nameof(Index));
+
+        var author = await _authorService.GetByIdAsync(id.Value);
+
+        if (!author.Succeeded || author.Data is null)
+            return NotFound();
+
+        ModelState.AddModelError(string.Empty, result.Error!);
+        return View(author.Data);
+    }
+
     private async Task<IActionResult> AuthorControllerHandlerAsync(int? id, string viewName)
     {
         if (!id.HasValue)

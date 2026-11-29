@@ -38,9 +38,18 @@ public class AuthorService : IAuthorService
 
     public async Task<Result<Author>> UpdateAsync(Author author)
     {
-        _unitOfWork.Authors.Update(author);
+        var result = await GetByIdAsync(author.Id);
+
+        if (!result.Succeeded || result.Data is null)
+            return result;
+
+        var existingAuthor = result.Data;
+        existingAuthor.Name = author.Name;
+        existingAuthor.BirthDate = author.BirthDate;
+
+        _unitOfWork.Authors.Update(existingAuthor);
         await _unitOfWork.SaveChangesAsync();
-        return Result<Author>.Success(author);
+        return Result<Author>.Success(existingAuthor);
     }
 
     public async Task<Result<Author>> DeleteAsync(int id)
@@ -49,6 +58,10 @@ public class AuthorService : IAuthorService
 
         if (!result.Succeeded || result.Data is null)
             return result;
+
+        if (await _unitOfWork.Books.AnyByAuthorIdAsync(id))
+            return Result<Author>.Failure(
+                "This author cannot be deleted because they have books.");
 
         _unitOfWork.Authors.Delete(result.Data);
         await _unitOfWork.SaveChangesAsync();
