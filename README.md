@@ -39,9 +39,13 @@ All assignments are organized into separate folders:
 
 13. [Web API Assignments - Library System](./Web_API_Assignments)
 
+### ASP.NET Core MVC
+
+14. [MVC Assignments - Library System](./MVC_Assignments)
+
 ### Final Project
 
-14. [Examination System](./Final_Project_C%23)
+15. [Examination System](./Final_Project_C%23)
 
 
 ## Topics Covered
@@ -73,6 +77,7 @@ following C# and .NET topics, depending on the assignment:
 -   Custom middleware, request tracing, rate limiting, and EF Core interceptors
 -   MVC action logging, action timing, and exception filters
 -   ASP.NET Core Identity, JWT authentication and authorization, and CORS
+-   ASP.NET Core MVC with 3-tier architecture, Generic Repository, and Unit of Work
 -   Additional C# language features and practice exercises
 
 ## Technologies
@@ -80,6 +85,7 @@ following C# and .NET topics, depending on the assignment:
 -   C#
 -   .NET
 -   ASP.NET Core Web API
+-   ASP.NET Core MVC
 -   Entity Framework Core
 -   SQL Server
 -   Visual Studio Code
