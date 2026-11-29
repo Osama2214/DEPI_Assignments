@@ -45,21 +45,27 @@ namespace Session09.Tests
         }
 
         // Test 4: Multiplication
-        [Fact]
-        public void Multiply_ShouldReturnCorrectResult()
+        [Theory]
+        [InlineData(4, 5, 20)]
+        [InlineData(-3, 6, -18)]
+        [InlineData(0, 9, 0)]
+        public void Multiply_ShouldReturnCorrectResult(int a, int b, int expected)
         {
-            int result = _calculator.Multiply(4, 5);
+            int result = _calculator.Multiply(a, b);
 
-            Assert.Equal(20, result);
+            Assert.Equal(expected, result);
         }
 
         // Test 5: Multiplication should not return an incorrect result
-        [Fact]
-        public void Multiply_ShouldReturnNotEqual()
+        [Theory]
+        [InlineData(4, 5, 15)]
+        [InlineData(-3, 6, 18)]
+        [InlineData(7, 2, 9)]
+        public void Multiply_ShouldReturnNotEqual(int a, int b, int wrongResult)
         {
-            int result = _calculator.Multiply(4, 5);
+            int result = _calculator.Multiply(a, b);
 
-            Assert.NotEqual(15, result);
+            Assert.NotEqual(wrongResult, result);
         }
 
         // Test 6: Division by zero
